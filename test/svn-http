@@ -1,0 +1,49 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+# Begin dash specific trap handling.
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+# End dash specific trap handling.
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testit() {
+  url=$1 ; shift
+  fail=false
+  svn ls "$url" > out
+  if [ $? -ne 0 ]; then
+    echo "Failed to svn ls $url"
+    fail=true
+  fi
+  test -s out || fail=true
+  rm -f out
+  test -s out && fail=true
+  $fail && exit 1
+}
+
+list="
+http://svn.savannah.gnu.org/svn/administration/trunk
+http://svn.savannah.nongnu.org/svn/administration/trunk
+http://svn.sv.gnu.org/svn/administration/trunk
+http://svn.sv.nongnu.org/svn/administration/trunk
+"
+for url in $list; do
+  testit "$url"
+done
+
+exit 0
