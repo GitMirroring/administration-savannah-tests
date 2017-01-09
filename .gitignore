@@ -13,3 +13,5 @@ configure
 install-sh
 missing
 test-driver
+test/*.log
+test/*.trs
