@@ -22,18 +22,6 @@ tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
 
-HOME=$tmpdir
-mkdir "$tmpdir/.ssh"
-cat > "$tmpdir/.ssh/config" <<EOF
-Host *
-  ServerAliveInterval 200
-  HashKnownHosts no
-  CheckHostIP no
-  StrictHostKeyChecking no
-  UserKnownHostsFile /dev/null
-  BatchMode yes
-EOF
-
 testit() {
   url=$1 ; shift
   if [ $# -ge 1 ]; then
