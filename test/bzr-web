@@ -56,4 +56,23 @@ for url in $list; do
   testit "http:$url"
 done
 
+testrobots() {
+  url=$1 ; shift
+  wget -Oout "$url"
+  fail=false
+  if [ $? -ne 0 ]; then
+    echo "Failed to web GET: $url"
+    fail=true
+  fi
+  test -s out || fail=true
+  grep ^User-agent: out || fail=true
+  grep ^Disallow: out || fail=true
+  rm -f out
+  test -s out && fail=true
+  $fail && exit 1
+}
+
+testrobots https://bzr.savannah.gnu.org/robots.txt
+testrobots http://bzr.savannah.gnu.org/robots.txt
+
 exit 0
