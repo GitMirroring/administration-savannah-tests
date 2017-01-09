@@ -35,5 +35,8 @@ testit() {
 }
 
 testit rsync://bzr.sv.gnu.org/bzr/gnewsense/docs
+testit rsync://bzr.sv.nongnu.org/bzr/gnewsense/docs
+testit rsync://bzr.savannah.gnu.org/bzr/gnewsense/docs
+testit rsync://bzr.savannah.nongnu.org/bzr/gnewsense/docs
 
 exit 0
