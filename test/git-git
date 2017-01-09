@@ -1,0 +1,56 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+# Begin dash specific trap handling.
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+# End dash specific trap handling.
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testit() {
+  url=$1 ; shift
+  if [ $# -ge 1 ]; then
+    args=$1 ; shift
+  fi
+  git clone $args "$url"
+  if [ $? -ne 0 ]; then
+    echo "Failed to git clone $args $url"
+    exit 1
+  fi
+  base=$(basename "$url" .git)
+  test -d "$base" || exit 1
+  rm -rf "$base"
+  test -d "$base" && exit 1
+}
+
+list="
+git://git.sv.gnu.org/hello.git
+git://git.savannah.gnu.org/hello.git
+git://git.sv.nongnu.org/hello.git
+git://git.savannah.nongnu.org/hello.git
+"
+for url in $list; do
+  testit "$url" "--depth 1"
+done
+# If --depth 1 works then we don't need to test without it.
+# Since it can be a relatively expensive test.
+# for url in $list1; do
+#   testit "$url"
+# done
+
+exit 0
