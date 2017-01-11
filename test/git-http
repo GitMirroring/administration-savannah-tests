@@ -24,70 +24,32 @@ cd "$tmpdir" || exit 1
 
 testit() {
   url=$1 ; shift
-  wget -Oout "$url"
+  if [ $# -ge 1 ]; then
+    args=$1 ; shift
+  fi
+  git clone $args "$url"
   if [ $? -ne 0 ]; then
-    echo "Failed to web GET: $url"
+    echo "Failed to git clone $args $url"
     exit 1
   fi
-  test -s out || exit 1
-  rm -f out
-  test -s out && exit 1
-}
-
-testitxfail() {
-  url=$1 ; shift
-  wget -Oout "$url"
-  if [ $? -eq 0 ]; then
-    echo "Worked to web GET: $url"
-    exit 1
-  fi
-  test -s out && exit 1
-  echo "XFAIL: $url"
+  base=$(basename "$url" .git)
+  test -d "$base" || exit 1
+  rm -rf "$base"
+  test -d "$base" && exit 1
 }
 
 list="
-//git.savannah.gnu.org/
-//git.savannah.gnu.org/cgit/
-//git.savannah.gnu.org/gitweb/
+//git.savannah.gnu.org/git/
 //git.savannah.gnu.org/r/
+//git.savannah.nongnu.org/git/
+//git.savannah.nongnu.org/r/
+//git.sv.gnu.org/git/
+//git.sv.gnu.org/r/
+//git.sv.nongnu.org/git/
+//git.sv.nongnu.org/r/
 "
 for url in $list; do
   testit "http:$url"
 done
-
-testrobots() {
-  url=$1 ; shift
-  wget -Oout "$url"
-  fail=false
-  if [ $? -ne 0 ]; then
-    echo "Failed to web GET: $url"
-    fail=true
-  fi
-  test -s out || fail=true
-  grep ^User-agent: out || fail=true
-  grep ^Disallow: out || fail=true
-  rm -f out
-  test -s out && fail=true
-  $fail && exit 1
-}
-
-testrobotsxfail() {
-  url=$1 ; shift
-  wget -Oout "$url"
-  fail=false
-  if [ $? -ne 0 ]; then
-    echo "Failed to web GET: $url"
-    fail=true
-  fi
-  test -s out || fail=true
-  grep ^User-agent: out || fail=true
-  grep ^Disallow: out || fail=true
-  rm -f out
-  test -s out && fail=true
-  $fail || exit 1
-}
-
-testrobotsxfail https://git.savannah.gnu.org/robots.txt
-testrobots http://git.savannah.gnu.org/robots.txt
 
 exit 0
