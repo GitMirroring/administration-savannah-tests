@@ -77,8 +77,15 @@ testrobots() {
 }
 
 testrobots https://svn.savannah.gnu.org/robots.txt
-testrobots http://svn.savannah.gnu.org/robots.txt
 testrobots https://svn.savannah.nongnu.org/robots.txt
+
+testrobots http://svn.savannah.gnu.org/robots.txt
 testrobots http://svn.savannah.nongnu.org/robots.txt
+
+testrobots https://svn.sv.gnu.org/robots.txt
+testrobots https://svn.sv.nongnu.org/robots.txt
+
+testrobots http://svn.sv.gnu.org/robots.txt
+testrobots http://svn.sv.nongnu.org/robots.txt
 
 exit 0
