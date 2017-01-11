@@ -11,12 +11,10 @@ cleanup() {
   test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
 }
 trap "cleanup" EXIT
-# Begin dash specific trap handling.
 trap "cleanup; trap - HUP; kill -HUP $$" HUP
 trap "cleanup; trap - INT; kill -INT $$" INT
 trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
 trap "cleanup; trap - TERM; kill -TERM $$" TERM
-# End dash specific trap handling.
 
 tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
