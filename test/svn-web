@@ -48,6 +48,7 @@ testitxfail() {
 list="
 //svn.savannah.gnu.org/
 //svn.savannah.gnu.org/viewvc/
+//svn.savannah.gnu.org/viewcvs/
 "
 for url in $list; do
   testit "https:$url"
