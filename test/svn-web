@@ -49,6 +49,9 @@ list="
 //svn.savannah.gnu.org/
 //svn.savannah.gnu.org/viewvc/
 //svn.savannah.gnu.org/viewcvs/
+//svn.savannah.nongnu.org/
+//svn.savannah.nongnu.org/viewvc/
+//svn.savannah.nongnu.org/viewcvs/
 "
 for url in $list; do
   testit "https:$url"
@@ -75,5 +78,7 @@ testrobots() {
 
 testrobots https://svn.savannah.gnu.org/robots.txt
 testrobots http://svn.savannah.gnu.org/robots.txt
+testrobots https://svn.savannah.nongnu.org/robots.txt
+testrobots http://svn.savannah.nongnu.org/robots.txt
 
 exit 0
