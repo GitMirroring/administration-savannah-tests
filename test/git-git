@@ -39,10 +39,10 @@ testit() {
 }
 
 list="
-git://git.sv.gnu.org/hello.git
 git://git.savannah.gnu.org/hello.git
-git://git.sv.nongnu.org/hello.git
 git://git.savannah.nongnu.org/hello.git
+git://git.sv.gnu.org/hello.git
+git://git.sv.nongnu.org/hello.git
 "
 for url in $list; do
   testit "$url" "--depth 1"
