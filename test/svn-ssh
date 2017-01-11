@@ -37,10 +37,10 @@ testit() {
 }
 
 list="
-svn+ssh://$USER@svn.sv.gnu.org/administration/trunk
-svn+ssh://$USER@svn.sv.nongnu.org/administration/trunk
 svn+ssh://$USER@svn.savannah.gnu.org/administration/trunk
 svn+ssh://$USER@svn.savannah.nongnu.org/administration/trunk
+svn+ssh://$USER@svn.sv.gnu.org/administration/trunk
+svn+ssh://$USER@svn.sv.nongnu.org/administration/trunk
 "
 for url in $list; do
   testit "$url"
