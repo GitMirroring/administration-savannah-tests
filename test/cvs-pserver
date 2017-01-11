@@ -42,6 +42,24 @@ list="
 :pserver:anonymous@cvs.savannah.gnu.org:/srv/cvs/web/hello
 :pserver:anonymous@cvs.savannah.gnu.org:/web/hello
 :pserver:anonymous@cvs.savannah.gnu.org:/webcvs/hello
+:pserver:anonymous@cvs.savannah.nongnu.org:/cvsroot/hello
+:pserver:anonymous@cvs.savannah.nongnu.org:/sources/hello
+:pserver:anonymous@cvs.savannah.nongnu.org:/srv/cvs/sources/hello
+:pserver:anonymous@cvs.savannah.nongnu.org:/srv/cvs/web/hello
+:pserver:anonymous@cvs.savannah.nongnu.org:/web/hello
+:pserver:anonymous@cvs.savannah.nongnu.org:/webcvs/hello
+:pserver:anonymous@cvs.sv.gnu.org:/cvsroot/hello
+:pserver:anonymous@cvs.sv.gnu.org:/sources/hello
+:pserver:anonymous@cvs.sv.gnu.org:/srv/cvs/sources/hello
+:pserver:anonymous@cvs.sv.gnu.org:/srv/cvs/web/hello
+:pserver:anonymous@cvs.sv.gnu.org:/web/hello
+:pserver:anonymous@cvs.sv.gnu.org:/webcvs/hello
+:pserver:anonymous@cvs.sv.nongnu.org:/cvsroot/hello
+:pserver:anonymous@cvs.sv.nongnu.org:/sources/hello
+:pserver:anonymous@cvs.sv.nongnu.org:/srv/cvs/sources/hello
+:pserver:anonymous@cvs.sv.nongnu.org:/srv/cvs/web/hello
+:pserver:anonymous@cvs.sv.nongnu.org:/web/hello
+:pserver:anonymous@cvs.sv.nongnu.org:/webcvs/hello
 "
 for url in $list; do
   testit "$url"

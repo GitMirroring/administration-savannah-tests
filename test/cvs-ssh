@@ -42,6 +42,24 @@ list="
 :ext:$USER@cvs.savannah.gnu.org:/srv/cvs/web/hello
 :ext:$USER@cvs.savannah.gnu.org:/web/hello
 :ext:$USER@cvs.savannah.gnu.org:/webcvs/hello
+:ext:$USER@cvs.savannah.nongnu.org:/cvsroot/hello
+:ext:$USER@cvs.savannah.nongnu.org:/sources/hello
+:ext:$USER@cvs.savannah.nongnu.org:/srv/cvs/sources/hello
+:ext:$USER@cvs.savannah.nongnu.org:/srv/cvs/web/hello
+:ext:$USER@cvs.savannah.nongnu.org:/web/hello
+:ext:$USER@cvs.savannah.nongnu.org:/webcvs/hello
+:ext:$USER@cvs.sv.gnu.org:/cvsroot/hello
+:ext:$USER@cvs.sv.gnu.org:/sources/hello
+:ext:$USER@cvs.sv.gnu.org:/srv/cvs/sources/hello
+:ext:$USER@cvs.sv.gnu.org:/srv/cvs/web/hello
+:ext:$USER@cvs.sv.gnu.org:/web/hello
+:ext:$USER@cvs.sv.gnu.org:/webcvs/hello
+:ext:$USER@cvs.sv.nongnu.org:/cvsroot/hello
+:ext:$USER@cvs.sv.nongnu.org:/sources/hello
+:ext:$USER@cvs.sv.nongnu.org:/srv/cvs/sources/hello
+:ext:$USER@cvs.sv.nongnu.org:/srv/cvs/web/hello
+:ext:$USER@cvs.sv.nongnu.org:/web/hello
+:ext:$USER@cvs.sv.nongnu.org:/webcvs/hello
 "
 for url in $list; do
   testit "$url"

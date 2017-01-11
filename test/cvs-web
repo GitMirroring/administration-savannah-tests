@@ -41,6 +41,12 @@ list="
 //cvs.savannah.nongnu.org/
 //cvs.savannah.nongnu.org/viewvc/
 //cvs.savannah.nongnu.org/viewcvs/
+//cvs.sv.gnu.org/
+//cvs.sv.gnu.org/viewvc/
+//cvs.sv.gnu.org/viewcvs/
+//cvs.sv.nongnu.org/
+//cvs.sv.nongnu.org/viewvc/
+//cvs.sv.nongnu.org/viewcvs/
 "
 for url in $list; do
   testit "https:$url"
@@ -66,8 +72,15 @@ testrobots() {
 }
 
 testrobots https://cvs.savannah.gnu.org/robots.txt
-testrobots http://cvs.savannah.gnu.org/robots.txt
 testrobots https://cvs.savannah.nongnu.org/robots.txt
+
+testrobots https://cvs.sv.gnu.org/robots.txt
+testrobots https://cvs.sv.nongnu.org/robots.txt
+
+testrobots http://cvs.savannah.gnu.org/robots.txt
 testrobots http://cvs.savannah.nongnu.org/robots.txt
+
+testrobots http://cvs.sv.gnu.org/robots.txt
+testrobots http://cvs.sv.nongnu.org/robots.txt
 
 exit 0
