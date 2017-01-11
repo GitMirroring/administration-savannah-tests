@@ -50,6 +50,10 @@ list="
 //bzr.savannah.gnu.org/r/gnewsense/
 //bzr.savannah.nongnu.org/lh/gnewsense/
 //bzr.savannah.nongnu.org/r/gnewsense/
+//bzr.sv.gnu.org/lh/gnewsense/
+//bzr.sv.gnu.org/r/gnewsense/
+//bzr.sv.nongnu.org/lh/gnewsense/
+//bzr.sv.nongnu.org/r/gnewsense/
 "
 for url in $list; do
   testit "https:$url"
@@ -75,8 +79,15 @@ testrobots() {
 }
 
 testrobots https://bzr.savannah.gnu.org/robots.txt
-testrobots http://bzr.savannah.gnu.org/robots.txt
 testrobots https://bzr.savannah.nongnu.org/robots.txt
+
+testrobots https://bzr.sv.gnu.org/robots.txt
+testrobots https://bzr.sv.nongnu.org/robots.txt
+
+testrobots http://bzr.savannah.gnu.org/robots.txt
 testrobots http://bzr.savannah.nongnu.org/robots.txt
+
+testrobots http://bzr.sv.gnu.org/robots.txt
+testrobots http://bzr.sv.nongnu.org/robots.txt
 
 exit 0

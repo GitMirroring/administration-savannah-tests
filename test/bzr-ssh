@@ -41,6 +41,8 @@ testit() {
 list="
 bzr+ssh://$USER@bzr.savannah.gnu.org/gnewsense/docs
 bzr+ssh://$USER@bzr.savannah.nongnu.org/gnewsense/docs
+bzr+ssh://$USER@bzr.sv.gnu.org/gnewsense/docs
+bzr+ssh://$USER@bzr.sv.nongnu.org/gnewsense/docs
 "
 for url in $list; do
   testit "$url"

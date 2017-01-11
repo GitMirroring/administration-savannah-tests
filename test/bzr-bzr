@@ -38,6 +38,8 @@ testit() {
 list="
 bzr://bzr.savannah.gnu.org/gnewsense/docs
 bzr://bzr.savannah.nongnu.org/gnewsense/docs
+bzr://bzr.sv.gnu.org/gnewsense/docs
+bzr://bzr.sv.nongnu.org/gnewsense/docs
 "
 for url in $list; do
   testit "$url"
