@@ -1,0 +1,42 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testit() {
+  url=$1 ; shift
+  rsync "$url" > out
+  if [ $? -ne 0 ]; then
+    echo "Failed: rsync $url"
+    exit 1
+  fi
+  test -s out || exit 1
+  rm -f out
+  test -s out && exit 1
+}
+
+HG_TEST_PROJECT=${HG_TEST_PROJECT-test-project}
+
+testit rsync://hg.savannah.gnu.org/hg/$HG_TEST_PROJECT
+testit rsync://hg.savannah.nongnu.org/hg/$HG_TEST_PROJECT
+testit rsync://hg.sv.gnu.org/hg/$HG_TEST_PROJECT
+testit rsync://hg.sv.nongnu.org/hg/$HG_TEST_PROJECT
+
+exit 0
