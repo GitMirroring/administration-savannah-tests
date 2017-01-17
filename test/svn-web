@@ -32,17 +32,6 @@ testit() {
   test -s out && exit 1
 }
 
-testitxfail() {
-  url=$1 ; shift
-  wget -Oout "$url"
-  if [ $? -eq 0 ]; then
-    echo "Worked to web GET: $url"
-    exit 1
-  fi
-  test -s out && exit 1
-  echo "XFAIL: $url"
-}
-
 list="
 //svn.savannah.gnu.org/
 //svn.savannah.gnu.org/viewvc/

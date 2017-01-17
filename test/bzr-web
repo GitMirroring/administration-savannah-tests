@@ -32,17 +32,6 @@ testit() {
   test -s out && exit 1
 }
 
-testitxfail() {
-  url=$1 ; shift
-  wget -Oout "$url"
-  if [ $? -eq 0 ]; then
-    echo "Worked to web GET: $url"
-    exit 1
-  fi
-  test -s out && exit 1
-  echo "XFAIL: $url"
-}
-
 list="
 //bzr.savannah.gnu.org/lh/gnewsense/
 //bzr.savannah.gnu.org/r/gnewsense/
