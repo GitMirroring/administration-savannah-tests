@@ -22,25 +22,16 @@ cd "$tmpdir" || exit 1
 
 testit() {
   url=$1 ; shift
+  fail=false
   wget -Oout "$url"
   if [ $? -ne 0 ]; then
     echo "Failed to web GET: $url"
-    exit 1
+    fail=true
   fi
-  test -s out || exit 1
+  test -s out || fail=true
   rm -f out
-  test -s out && exit 1
-}
-
-testitxfail() {
-  url=$1 ; shift
-  wget -Oout "$url"
-  if [ $? -eq 0 ]; then
-    echo "Worked to web GET: $url"
-    exit 1
-  fi
-  test -s out && exit 1
-  echo "XFAIL: $url"
+  test -s out && fail=true
+  $fail && exit 1
 }
 
 list="
@@ -62,9 +53,6 @@ list="
 //git.sv.nongnu.org/r/
 "
 for url in $list; do
-  testit "https:$url"
-done
-for url in $list; do
   testit "http:$url"
 done
 
@@ -84,30 +72,8 @@ testrobots() {
   $fail && exit 1
 }
 
-testrobotsxfail() {
-  url=$1 ; shift
-  wget -Oout "$url"
-  fail=false
-  if [ $? -ne 0 ]; then
-    echo "Failed to web GET: $url"
-    fail=true
-  fi
-  test -s out || fail=true
-  grep ^User-agent: out || fail=true
-  grep ^Disallow: out || fail=true
-  rm -f out
-  test -s out && fail=true
-  $fail || exit 1
-}
-
-testrobotsxfail https://git.savannah.gnu.org/robots.txt
-testrobotsxfail https://git.savannah.nongnu.org/robots.txt
-
 testrobots http://git.savannah.gnu.org/robots.txt
 testrobots http://git.savannah.nongnu.org/robots.txt
-
-testrobotsxfail https://git.sv.gnu.org/robots.txt
-testrobotsxfail https://git.sv.nongnu.org/robots.txt
 
 testrobots http://git.sv.gnu.org/robots.txt
 testrobots http://git.sv.nongnu.org/robots.txt

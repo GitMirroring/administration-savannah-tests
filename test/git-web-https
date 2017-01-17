@@ -1,0 +1,80 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testitxfail() {
+  url=$1 ; shift
+  fail=false
+  wget -Oout "$url"
+  if [ $? -eq 0 ]; then
+    echo "Worked to web GET: $url"
+    fail=true
+  fi
+  test -s out || fail=true
+  echo "XFAIL: $url"
+  $fail || exit 1
+}
+
+list="
+//git.savannah.gnu.org/
+//git.savannah.gnu.org/cgit/
+//git.savannah.gnu.org/gitweb/
+//git.savannah.gnu.org/r/
+//git.savannah.nongnu.org/
+//git.savannah.nongnu.org/cgit/
+//git.savannah.nongnu.org/gitweb/
+//git.savannah.nongnu.org/r/
+//git.sv.gnu.org/
+//git.sv.gnu.org/cgit/
+//git.sv.gnu.org/gitweb/
+//git.sv.gnu.org/r/
+//git.sv.nongnu.org/
+//git.sv.nongnu.org/cgit/
+//git.sv.nongnu.org/gitweb/
+//git.sv.nongnu.org/r/
+"
+for url in $list; do
+  testitxfail "https:$url"
+done
+
+testrobotsxfail() {
+  url=$1 ; shift
+  wget -Oout "$url"
+  fail=false
+  if [ $? -ne 0 ]; then
+    echo "Failed to web GET: $url"
+    fail=true
+  fi
+  test -s out || fail=true
+  grep ^User-agent: out || fail=true
+  grep ^Disallow: out || fail=true
+  rm -f out
+  test -s out && fail=true
+  $fail || exit 1
+}
+
+testrobotsxfail https://git.savannah.gnu.org/robots.txt
+testrobotsxfail https://git.savannah.nongnu.org/robots.txt
+
+testrobotsxfail https://git.sv.gnu.org/robots.txt
+testrobotsxfail https://git.sv.nongnu.org/robots.txt
+
+exit 1
