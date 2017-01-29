@@ -36,12 +36,10 @@ testit() {
   test -d "$base" && exit 1
 }
 
-HG_TEST_PROJECT=${HG_TEST_PROJECT-test-project}
-
 for h in http https ; do
   for s in savannah sv ; do
       for t in gnu nongnu ; do
-        url="$h://hg.$s.$t.org/hgweb/$HG_TEST_PROJECT"
+        url="$h://hg.$s.$t.org/hgweb/test-project"
         testit "$url"
     done
   done

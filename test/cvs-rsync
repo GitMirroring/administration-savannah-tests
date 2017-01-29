@@ -32,9 +32,9 @@ testit() {
   test -s out && exit 1
 }
 
-testit rsync://cvs.savannah.gnu.org/sources/hello/
-testit rsync://cvs.savannah.nongnu.org/sources/hello/
-testit rsync://cvs.sv.gnu.org/sources/hello/
-testit rsync://cvs.sv.nongnu.org/sources/hello/
+testit rsync://cvs.savannah.gnu.org/sources/test-project/
+testit rsync://cvs.savannah.nongnu.org/sources/test-project/
+testit rsync://cvs.sv.gnu.org/sources/test-project/
+testit rsync://cvs.sv.nongnu.org/sources/test-project/
 
 exit 0

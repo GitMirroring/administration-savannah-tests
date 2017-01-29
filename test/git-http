@@ -38,9 +38,13 @@ testit() {
 
 list="
 //git.savannah.gnu.org/git/
+//git.savannah.gnu.org/git/test-project.git/
 //git.savannah.gnu.org/r/
+//git.savannah.gnu.org/r/test-project.git/
 //git.savannah.nongnu.org/git/
+//git.savannah.nongnu.org/git/test-project.git/
 //git.savannah.nongnu.org/r/
+//git.savannah.nongnu.org/r/test-project.git/
 //git.sv.gnu.org/git/
 //git.sv.gnu.org/r/
 //git.sv.nongnu.org/git/

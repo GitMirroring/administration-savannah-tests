@@ -32,11 +32,9 @@ testit() {
   test -s out && exit 1
 }
 
-HG_TEST_PROJECT=${HG_TEST_PROJECT-test-project}
-
-testit rsync://hg.savannah.gnu.org/hg/$HG_TEST_PROJECT
-testit rsync://hg.savannah.nongnu.org/hg/$HG_TEST_PROJECT
-testit rsync://hg.sv.gnu.org/hg/$HG_TEST_PROJECT
-testit rsync://hg.sv.nongnu.org/hg/$HG_TEST_PROJECT
+testit rsync://hg.savannah.gnu.org/hg/test-project
+testit rsync://hg.savannah.nongnu.org/hg/test-project
+testit rsync://hg.sv.gnu.org/hg/test-project
+testit rsync://hg.sv.nongnu.org/hg/test-project
 
 exit 0

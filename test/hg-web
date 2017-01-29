@@ -43,13 +43,11 @@ testitxfail() {
   echo "XFAIL: $url"
 }
 
-HG_TEST_PROJECT=${HG_TEST_PROJECT-test-project}
-
 list="
-//hg.savannah.gnu.org/hgweb/$HG_TEST_PROJECT/
-//hg.savannah.nongnu.org/hgweb/$HG_TEST_PROJECT/
-//hg.sv.gnu.org/hgweb/$HG_TEST_PROJECT/
-//hg.sv.nongnu.org/hgweb/$HG_TEST_PROJECT/
+//hg.savannah.gnu.org/hgweb/test-project/
+//hg.savannah.nongnu.org/hgweb/test-project/
+//hg.sv.gnu.org/hgweb/test-project/
+//hg.sv.nongnu.org/hgweb/test-project/
 "
 for url in $list; do
   testit "https:$url"

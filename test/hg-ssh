@@ -36,13 +36,11 @@ testit() {
   test -d "$base" && exit 1
 }
 
-HG_TEST_PROJECT=${HG_TEST_PROJECT-test-project}
-
 list="
-ssh://$USER@hg.sv.gnu.org/$HG_TEST_PROJECT
-ssh://$USER@hg.sv.nongnu.org/$HG_TEST_PROJECT
-ssh://$USER@hg.savannah.gnu.org/$HG_TEST_PROJECT
-ssh://$USER@hg.savannah.nongnu.org/$HG_TEST_PROJECT
+ssh://$USER@hg.savannah.gnu.org/test-project
+ssh://$USER@hg.savannah.nongnu.org/test-project
+ssh://$USER@hg.sv.gnu.org/test-project
+ssh://$USER@hg.sv.nongnu.org/test-project
 "
 
 for url in $list; do

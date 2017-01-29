@@ -34,11 +34,15 @@ testit() {
 
 list="
 //svn.savannah.gnu.org/
-//svn.savannah.gnu.org/viewvc/
 //svn.savannah.gnu.org/viewcvs/
+//svn.savannah.gnu.org/viewcvs/test-project/
+//svn.savannah.gnu.org/viewvc/
+//svn.savannah.gnu.org/viewvc/test-project/
 //svn.savannah.nongnu.org/
-//svn.savannah.nongnu.org/viewvc/
 //svn.savannah.nongnu.org/viewcvs/
+//svn.savannah.nongnu.org/viewcvs/test-project/
+//svn.savannah.nongnu.org/viewvc/
+//svn.savannah.nongnu.org/viewvc/test-project/
 "
 for url in $list; do
   testit "https:$url"

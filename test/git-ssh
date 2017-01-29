@@ -37,10 +37,10 @@ testit() {
 }
 
 list="
-ssh://$USER@git.savannah.gnu.org/srv/git/hello.git
-ssh://$USER@git.savannah.nongnu.org/srv/git/hello.git
-ssh://$USER@git.sv.gnu.org/srv/git/hello.git
-ssh://$USER@git.sv.nongnu.org/srv/git/hello.git
+ssh://$USER@git.savannah.gnu.org/srv/git/test-project.git
+ssh://$USER@git.savannah.nongnu.org/srv/git/test-project.git
+ssh://$USER@git.sv.gnu.org/srv/git/test-project.git
+ssh://$USER@git.sv.nongnu.org/srv/git/test-project.git
 "
 for url in $list; do
   testit "$url" "--depth 1"

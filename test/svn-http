@@ -35,10 +35,10 @@ testit() {
 }
 
 list="
-http://svn.savannah.gnu.org/svn/administration/trunk
-http://svn.savannah.nongnu.org/svn/administration/trunk
-http://svn.sv.gnu.org/svn/administration/trunk
-http://svn.sv.nongnu.org/svn/administration/trunk
+http://svn.savannah.gnu.org/svn/test-project
+http://svn.savannah.nongnu.org/svn/test-project
+http://svn.sv.gnu.org/svn/test-project
+http://svn.sv.nongnu.org/svn/test-project
 "
 for url in $list; do
   testit "$url"

@@ -32,9 +32,9 @@ testit() {
   test -s out && exit 1
 }
 
-testit rsync://svn.savannah.gnu.org/svn/administration/
-testit rsync://svn.savannah.nongnu.org/svn/administration/
-testit rsync://svn.sv.gnu.org/svn/administration/
-testit rsync://svn.sv.nongnu.org/svn/administration/
+testit rsync://svn.savannah.gnu.org/svn/test-project/
+testit rsync://svn.savannah.nongnu.org/svn/test-project/
+testit rsync://svn.sv.gnu.org/svn/test-project/
+testit rsync://svn.sv.nongnu.org/svn/test-project/
 
 exit 0

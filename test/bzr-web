@@ -33,14 +33,14 @@ testit() {
 }
 
 list="
-//bzr.savannah.gnu.org/lh/gnewsense/
-//bzr.savannah.gnu.org/r/gnewsense/
-//bzr.savannah.nongnu.org/lh/gnewsense/
-//bzr.savannah.nongnu.org/r/gnewsense/
-//bzr.sv.gnu.org/lh/gnewsense/
-//bzr.sv.gnu.org/r/gnewsense/
-//bzr.sv.nongnu.org/lh/gnewsense/
-//bzr.sv.nongnu.org/r/gnewsense/
+//bzr.savannah.gnu.org/lh/test-project/
+//bzr.savannah.gnu.org/r/test-project/
+//bzr.savannah.nongnu.org/lh/test-project/
+//bzr.savannah.nongnu.org/r/test-project/
+//bzr.sv.gnu.org/lh/test-project/
+//bzr.sv.gnu.org/r/test-project/
+//bzr.sv.nongnu.org/lh/test-project/
+//bzr.sv.nongnu.org/r/test-project/
 "
 for url in $list; do
   testit "https:$url"

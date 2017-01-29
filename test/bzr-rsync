@@ -32,9 +32,9 @@ testit() {
   test -s out && exit 1
 }
 
-testit rsync://bzr.savannah.gnu.org/bzr/gnewsense/docs
-testit rsync://bzr.savannah.nongnu.org/bzr/gnewsense/docs
-testit rsync://bzr.sv.gnu.org/bzr/gnewsense/docs
-testit rsync://bzr.sv.nongnu.org/bzr/gnewsense/docs
+testit rsync://bzr.savannah.gnu.org/bzr/test-project
+testit rsync://bzr.savannah.nongnu.org/bzr/test-project
+testit rsync://bzr.sv.gnu.org/bzr/test-project
+testit rsync://bzr.sv.nongnu.org/bzr/test-project
 
 exit 0

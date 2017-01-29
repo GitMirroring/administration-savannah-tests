@@ -25,22 +25,24 @@ testit() {
   if [ $# -ge 1 ]; then
     args=$1 ; shift
   fi
-  bzr branch "$url"
+  bzr branch "$url" testproject
   if [ $? -ne 0 ]; then
     echo "Failed to bzr branch $url"
     exit 1
   fi
-  base=$(basename "$url")
-  test -d "$base" || exit 1
-  rm -rf "$base"
-  test -d "$base" && exit 1
+  test -d testproject || exit 1
+  # This next ensures that permissions were created correctly allowing
+  # removal.  Otherwise leftover files from this test will not be
+  # removed leaving a growing number of files behind in the tmpdir.
+  rm -rf testproject
+  test -d testproject && exit 1
 }
 
 list="
-bzr+ssh://$USER@bzr.savannah.gnu.org/gnewsense/docs
-bzr+ssh://$USER@bzr.savannah.nongnu.org/gnewsense/docs
-bzr+ssh://$USER@bzr.sv.gnu.org/gnewsense/docs
-bzr+ssh://$USER@bzr.sv.nongnu.org/gnewsense/docs
+bzr+ssh://$USER@bzr.savannah.gnu.org/test-project/trunk
+bzr+ssh://$USER@bzr.savannah.nongnu.org/test-project/trunk
+bzr+ssh://$USER@bzr.sv.gnu.org/test-project/trunk
+bzr+ssh://$USER@bzr.sv.nongnu.org/test-project/trunk
 "
 for url in $list; do
   testit "$url"
