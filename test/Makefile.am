@@ -1,9 +1,9 @@
 TESTS = \
-  bzr-bzr bzr-ssh bzr-web bzr-rsync \
-  cvs-pserver cvs-ssh cvs-web cvs-rsync \
-  git-git git-ssh git-http git-https git-web git-web-https git-rsync \
-  svn-svn svn-ssh svn-http svn-https svn-web svn-rsync \
-  hg-hg hg-ssh hg-web hg-rsync
+  bzr-bzr bzr-rsync bzr-ssh bzr-web \
+  cvs-pserver cvs-rsync cvs-ssh cvs-web \
+  git-git git-http git-https git-rsync git-ssh git-web git-web-https \
+  hg-hg hg-rsync hg-ssh hg-web \
+  svn-http svn-https svn-rsync svn-ssh svn-svn svn-web
 
 XFAIL_TESTS = git-https git-web-https
 
