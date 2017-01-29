@@ -20,6 +20,11 @@ tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
 
+if ! (bzr --version) >/dev/null 2>&1; then
+  echo "Error: Missing bzr" 1>&2
+  exit 1
+fi
+
 testit() {
   url=$1 ; shift
   rsync "$url" > out
