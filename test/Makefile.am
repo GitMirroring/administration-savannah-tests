@@ -5,6 +5,4 @@ TESTS = \
   hg-hg hg-rsync hg-ssh hg-web \
   svn-http svn-https svn-rsync svn-ssh svn-svn svn-web
 
-XFAIL_TESTS = git-https git-web-https
-
 EXTRA_DIST = $(TESTS)

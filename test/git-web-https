@@ -20,17 +20,18 @@ tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
 
-testitxfail() {
+testit() {
   url=$1 ; shift
   fail=false
   wget -Oout "$url"
-  if [ $? -eq 0 ]; then
-    echo "Worked to web GET: $url"
+  if [ $? -ne 0 ]; then
+    echo "Failed to web GET: $url"
     fail=true
   fi
-  test -s out || fail=true
-  echo "XFAIL: $url"
-  $fail || exit 1
+  test -s out || { echo "Error: Zero sized output for: $url"; fail=true;}
+  rm -f out
+  test -s out && fail=true
+  $fail && exit 1
 }
 
 list="
@@ -58,10 +59,10 @@ list="
 //git.sv.nongnu.org/r/
 "
 for url in $list; do
-  testitxfail "https:$url"
+  testit "https:$url"
 done
 
-testrobotsxfail() {
+testrobots() {
   url=$1 ; shift
   wget -Oout "$url"
   fail=false
@@ -74,13 +75,13 @@ testrobotsxfail() {
   grep ^Disallow: out || fail=true
   rm -f out
   test -s out && fail=true
-  $fail || exit 1
+  $fail && exit 1
 }
 
-testrobotsxfail https://git.savannah.gnu.org/robots.txt
-testrobotsxfail https://git.savannah.nongnu.org/robots.txt
+testrobots https://git.savannah.gnu.org/robots.txt
+testrobots https://git.savannah.nongnu.org/robots.txt
 
-testrobotsxfail https://git.sv.gnu.org/robots.txt
-testrobotsxfail https://git.sv.nongnu.org/robots.txt
+testrobots https://git.sv.gnu.org/robots.txt
+testrobots https://git.sv.nongnu.org/robots.txt
 
-exit 1
+exit 0

@@ -28,7 +28,7 @@ testit() {
     echo "Failed to web GET: $url"
     fail=true
   fi
-  test -s out || fail=true
+  test -s out || { echo "Error: Zero sized output for: $url"; fail=true;}
   rm -f out
   test -s out && fail=true
   $fail && exit 1
