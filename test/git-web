@@ -24,10 +24,10 @@ testit() {
   fail=false
   wget -Oout "$1"
   if [ $? -ne 0 ]; then
-    echo "Failed to web GET: $url"
+    echo "Failed to web GET: $1"
     fail=true
   fi
-  test -s out || { echo "Error: Zero sized output for: $url"; fail=true;}
+  test -s out || { echo "Error: Zero sized output for: $1"; fail=true;}
   rm -f out
   test -s out && fail=true
   $fail && exit 1
@@ -37,6 +37,8 @@ urilist="
 /
 /cgit/
 /cgit/test-project.git/
+/git/
+/git/test-project.git/
 /gitweb/
 /gitweb/?p=test-project.git;a=summary
 /r/

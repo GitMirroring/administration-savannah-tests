@@ -52,5 +52,3 @@ for url in $list; do
 done
 
 exit 0
-
-exit 0
