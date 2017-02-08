@@ -4,6 +4,7 @@ TESTS = \
   git-git git-http git-https git-rsync git-ssh git-web \
   hg-hg hg-rsync hg-ssh hg-web \
   svn-http svn-https svn-rsync svn-ssh svn-svn svn-web \
+  download-rsync \
   cert-check \
   mgt-web
 
