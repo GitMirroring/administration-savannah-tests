@@ -48,7 +48,12 @@ list="
 //git.savannah.nongnu.org/r/test-project.git/
 "
 for url in $list; do
-  testit "http:$url"
+  testit "http:$url" "--depth 1"
 done
+# If --depth 1 works then we don't need to test without it.
+# Since it can be a relatively expensive test.
+# for url in $list1; do
+#   testit "$url"
+# done
 
 exit 0

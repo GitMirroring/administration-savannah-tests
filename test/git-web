@@ -35,13 +35,9 @@ testit() {
 
 urilist="
 /
-/cgit/
 /cgit/test-project.git/
-/git/
 /git/test-project.git/
-/gitweb/
 /gitweb/?p=test-project.git;a=summary
-/r/
 /r/test-project.git/
 "
 hostlist="
@@ -51,6 +47,27 @@ git.sv.gnu.org
 git.sv.nongnu.org
 "
 for protocol in https http; do
+  for host in $hostlist; do
+    for uri in $urilist; do
+      testit "$protocol://$host$uri"
+    done
+  done
+done
+
+# /r/ and /git/ are expensive tests in that they take a long time for
+# the server to generate the full directory listing.  Therefore don't
+# run through the .sv.{non,}gnu.org aliases.  Just the main server is
+# sufficient since the others are linked.  And only https.
+urilist="
+/cgit/
+/git/
+/gitweb/
+/r/
+"
+hostlist="
+git.savannah.gnu.org
+"
+for protocol in https; do
   for host in $hostlist; do
     for uri in $urilist; do
       testit "$protocol://$host$uri"
