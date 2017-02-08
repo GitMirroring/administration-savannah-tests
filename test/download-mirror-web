@@ -1,0 +1,55 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testit() {
+  fail=false
+  wget -Oout "$1"
+  if [ $? -ne 0 ]; then
+    echo "Failed to web GET: $url"
+    fail=true
+  fi
+  test -s out || { echo "Error: Zero sized output for: $url"; fail=true;}
+  rm -f out
+  test -s out && fail=true
+  $fail && exit 1
+}
+
+uri=/releases/test-project/README
+
+# download-mirror is the GNU mirror of 'download.sv.gnu.org'
+# It does not redirect (except sv->savannah, nongnu->gnu).
+# It supports both HTTP and HTTPS.
+hostlist="
+download-mirror.savannah.gnu.org
+download-mirror.savannah.nongnu.org
+download-mirror.sv.gnu.org
+download-mirror.sv.nongnu.org
+"
+
+for protocol in http https; do
+  for host in $hostlist; do
+    testit "$protocol://$host$uri"
+  done
+done
+
+
+exit 0
