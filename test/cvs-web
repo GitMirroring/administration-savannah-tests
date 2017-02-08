@@ -47,6 +47,10 @@ list="
 //cvs.sv.nongnu.org/
 //cvs.sv.nongnu.org/viewcvs/
 //cvs.sv.nongnu.org/viewvc/
+//web.cvs.savannah.gnu.org/viewvc/www/
+//web.cvs.savannah.gnu.org/viewcvs/www/
+//web.cvs.savannah.nongnu.org/viewvc/www/
+//web.cvs.savannah.nongnu.org/viewcvs/www/
 "
 for url in $list; do
   testit "https:$url"
