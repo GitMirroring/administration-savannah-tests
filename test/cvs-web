@@ -59,6 +59,23 @@ for url in $list; do
   testit "http:$url"
 done
 
+# Some targeted tests that could use all combinations but because we
+# share so much configuration should be good for just one combination.
+# Here testing that the redirection config is in place.
+list="
+//cvs.savannah.gnu.org/viewcvs
+//cvs.savannah.gnu.org/viewvc
+//cvs.savannah.gnu.org/viewcvs/test-project
+//cvs.savannah.gnu.org/viewcvs/test-project/test-project
+//web.cvs.savannah.gnu.org/viewvc
+//web.cvs.savannah.gnu.org/viewcvs
+//web.cvs.savannah.gnu.org/viewvc/www
+//web.cvs.savannah.gnu.org/viewcvs/www
+"
+for url in $list; do
+  testit "https:$url"
+done
+
 testrobots() {
   url=$1 ; shift
   fail=false

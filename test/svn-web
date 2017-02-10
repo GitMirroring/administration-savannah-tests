@@ -50,6 +50,13 @@ done
 for url in $list; do
   testit "http:$url"
 done
+list="
+//svn.savannah.gnu.org/viewcvs
+//svn.savannah.gnu.org/viewvc
+"
+for url in $list; do
+  testit "https:$url"
+done
 
 testrobots() {
   url=$1 ; shift

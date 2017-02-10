@@ -48,6 +48,15 @@ done
 for url in $list; do
   testit "http:$url"
 done
+list="
+http://bzr.savannah.gnu.org/lh
+http://bzr.savannah.gnu.org/lh/
+http://bzr.savannah.gnu.org/r
+http://bzr.savannah.gnu.org/r/
+"
+for url in $list; do
+  testit "$url"
+done
 
 testrobots() {
   url=$1 ; shift
