@@ -75,6 +75,19 @@ list="
 for url in $list; do
   testit "https:$url"
 done
+list="
+http://cvs.savannah.gnu.org/.well-known
+http://cvs.savannah.gnu.org/.well-known/
+http://cvs.savannah.nongnu.org/.well-known
+http://cvs.savannah.nongnu.org/.well-known/
+http://cvs.sv.gnu.org/.well-known
+http://cvs.sv.gnu.org/.well-known/
+http://cvs.sv.nongnu.org/.well-known
+http://cvs.sv.nongnu.org/.well-known/
+"
+for url in $list; do
+  testit "$url"
+done
 
 testrobots() {
   url=$1 ; shift

@@ -57,6 +57,19 @@ http://bzr.savannah.gnu.org/r/
 for url in $list; do
   testit "$url"
 done
+list="
+http://bzr.savannah.gnu.org/.well-known
+http://bzr.savannah.gnu.org/.well-known/
+http://bzr.savannah.nongnu.org/.well-known
+http://bzr.savannah.nongnu.org/.well-known/
+http://bzr.sv.gnu.org/.well-known
+http://bzr.sv.gnu.org/.well-known/
+http://bzr.sv.nongnu.org/.well-known
+http://bzr.sv.nongnu.org/.well-known/
+"
+for url in $list; do
+  testit "$url"
+done
 
 testrobots() {
   url=$1 ; shift

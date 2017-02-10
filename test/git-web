@@ -53,6 +53,27 @@ for protocol in https http; do
     done
   done
 done
+list="
+http://git.savannah.gnu.org/.well-known
+http://git.savannah.gnu.org/.well-known/
+http://git.savannah.nongnu.org/.well-known
+http://git.savannah.nongnu.org/.well-known/
+http://git.sv.gnu.org/.well-known
+http://git.sv.gnu.org/.well-known/
+http://git.sv.nongnu.org/.well-known
+http://git.sv.nongnu.org/.well-known/
+http://git0.savannah.gnu.org/.well-known
+http://git0.savannah.gnu.org/.well-known/
+http://git0.savannah.nongnu.org/.well-known
+http://git0.savannah.nongnu.org/.well-known/
+http://git0.sv.gnu.org/.well-known
+http://git0.sv.gnu.org/.well-known/
+http://git0.sv.nongnu.org/.well-known
+http://git0.sv.nongnu.org/.well-known/
+"
+for url in $list; do
+  testit "$url"
+done
 
 # /r/ and /git/ are expensive tests in that they take a long time for
 # the server to generate the full directory listing.  Therefore don't

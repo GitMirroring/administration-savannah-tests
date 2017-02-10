@@ -55,6 +55,26 @@ done
 for url in $list; do
   testit "http:$url"
 done
+list="
+https://hg.savannah.gnu.org/hgweb
+https://hg.savannah.nongnu.org/hgweb
+"
+for url in $list; do
+  testit "$url"
+done
+list="
+http://hg.savannah.gnu.org/.well-known
+http://hg.savannah.gnu.org/.well-known/
+http://hg.savannah.nongnu.org/.well-known
+http://hg.savannah.nongnu.org/.well-known/
+http://hg.sv.gnu.org/.well-known
+http://hg.sv.gnu.org/.well-known/
+http://hg.sv.nongnu.org/.well-known
+http://hg.sv.nongnu.org/.well-known/
+"
+for url in $list; do
+  testit "$url"
+done
 
 testrobots() {
   url=$1 ; shift
