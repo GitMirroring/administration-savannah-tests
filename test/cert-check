@@ -20,6 +20,39 @@ tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
 
+certcheck() {
+  site=$1
+
+  openssl s_client -servername $site -host $site -port 443 -CApath /etc/ssl/certs -showcerts </dev/null 2>err | sed -n '/^-----BEGIN CERTIFICATE-----/,/^-----END CERTIFICATE-----/p;/^-----END CERTIFICATE-----/q' >out
+
+  if [ ! -s out ]; then
+    echo "Failed to download certificate." 1>&2
+    exit 1
+  fi
+
+  openssl x509 -noout -in out -enddate >notAfter
+
+  if ! grep -q notAfter notAfter; then
+    echo "Failed to extract certificate expiration date." 1>&2
+    exit 1
+  fi
+
+  sed 's/^notAfter=//' <notAfter >expire
+  if [ ! -s expire ]; then
+    echo "Failed to extract expire date." 1>&2
+    exit 1
+  fi
+
+  expire=$(date -d "$(cat expire)" +%s)
+  now=$(date +%s)
+  timeleft=$(($expire - $now))
+  if [ $timeleft -le $((86400 * 20)) ]; then # 20 days
+    echo "Days left: $(($timeleft / 86400))"
+    exit 1
+  fi
+
+}
+
 hostlist="
 bzr
 cvs
@@ -39,36 +72,10 @@ sv.nongnu.org
 for host in $hostlist; do
   for domain in $domainlist; do
     echo checking $host.$domain ...
-
-    openssl s_client -servername $host.$domain -host $host.$domain -port 443 -CApath /etc/ssl/certs -showcerts </dev/null 2>err | sed -n '/^-----BEGIN CERTIFICATE-----/,/^-----END CERTIFICATE-----/p;/^-----END CERTIFICATE-----/q' >out
-
-    if [ ! -s out ]; then
-      echo "Failed to download certificate." 1>&2
-      exit 1
-    fi
-
-    openssl x509 -noout -in out -enddate >notAfter
-
-    if ! grep -q notAfter notAfter; then
-      echo "Failed to extract certificate expiration date." 1>&2
-      exit 1
-    fi
-
-    sed 's/^notAfter=//' <notAfter >expire
-    if [ ! -s expire ]; then
-      echo "Failed to extract expire date." 1>&2
-      exit 1
-    fi
-
-    expire=$(date -d "$(cat expire)" +%s)
-    now=$(date +%s)
-    timeleft=$(($expire - $now))
-    if [ $timeleft -le $((86400 * 20)) ]; then # 20 days
-      echo "Days left: $(($timeleft / 86400))"
-      exit 1
-    fi
-
+    certcheck $host.$domain
   done
 done
+
+certcheck mgt0.savannah.gnu.org
 
 exit 0

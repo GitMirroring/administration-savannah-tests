@@ -1,0 +1,67 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testit() {
+  fail=false
+  wget -Oout "$1"
+  if [ $? -ne 0 ]; then
+    echo "Failed to web GET: $1"
+    fail=true
+  fi
+  test -s out || { echo "Error: Zero sized output for: $1"; fail=true;}
+  rm -f out
+  test -s out && fail=true
+  $fail && exit 1
+}
+
+list="
+http://mgt0.savannah.gnu.org/
+http://mgt0.savannah.gnu.org/munin
+http://mgt0.savannah.gnu.org/munin/
+https://mgt0.savannah.gnu.org/
+https://mgt0.savannah.gnu.org/munin
+https://mgt0.savannah.gnu.org/munin/
+"
+for url in $list; do
+  testit "$url"
+done
+
+testrobots() {
+  url=$1 ; shift
+  wget -Oout "$url"
+  fail=false
+  if [ $? -ne 0 ]; then
+    echo "Failed to web GET: $url"
+    fail=true
+  fi
+  test -s out || fail=true
+  grep ^User-agent: out || fail=true
+  grep ^Disallow: out || fail=true
+  rm -f out
+  test -s out && fail=true
+  $fail && exit 1
+}
+
+testrobots http://mgt0.savannah.gnu.org/robots.txt
+testrobots https://mgt0.savannah.gnu.org/robots.txt
+
+exit 0
