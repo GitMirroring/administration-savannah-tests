@@ -5,6 +5,7 @@ TESTS = \
   hg-hg hg-rsync hg-ssh hg-web \
   svn-http svn-https svn-rsync svn-ssh svn-svn svn-web \
   download-rsync download-mirror-web download-web \
+  audio-video-web \
   cert-check \
   mgt-web
 
