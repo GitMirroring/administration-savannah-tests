@@ -1,0 +1,49 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testit() {
+  url=$1 ; shift
+  rsync "$url" > out
+  if [ $? -ne 0 ]; then
+    echo "Failed: rsync $url"
+    exit 1
+  fi
+  test -s out || exit 1
+  rm -f out
+  test -s out && exit 1
+}
+
+uri=/audio-video/index.html
+
+hostlist="
+audio-video.gnu.org
+audio-video.savannah.gnu.org
+audio-video.savannah.nongnu.org
+audio-video.sv.gnu.org
+audio-video.sv.nongnu.org
+"
+
+for host in $hostlist; do
+  testit "rsync://$host$uri"
+done
+
+exit 0
