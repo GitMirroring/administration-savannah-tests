@@ -27,9 +27,6 @@ fi
 
 testit() {
   url=$1 ; shift
-  if [ $# -ge 1 ]; then
-    args=$1 ; shift
-  fi
   bzr branch "$url" testproject
   if [ $? -ne 0 ]; then
     echo "Failed to bzr branch $url"
