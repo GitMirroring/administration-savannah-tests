@@ -1,0 +1,54 @@
+#!/bin/sh
+
+# Copyright 2017 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+if ! (bzr --version) >/dev/null 2>&1; then
+  echo "Error: Missing bzr" 1>&2
+  exit 1
+fi
+
+testit() {
+  url=$1 ; shift
+  fail=false
+  bzr branch -q "$url" testproject
+  if [ $? -ne 0 ]; then
+    echo "Failed to bzr ls $url"
+    fail=true
+  fi
+  test -d testproject || fail=true
+  # This next ensures that permissions were created correctly allowing
+  # removal.  Otherwise leftover files from this test will not be
+  # removed leaving a growing number of files behind in the tmpdir.
+  rm -rf testproject
+  test -d testproject && fail=true
+  $fail && exit 1
+}
+
+for h in http https ; do
+  for s in savannah sv ; do
+      for t in gnu nongnu ; do
+        testit "$h://bzr.$s.$t.org/lh/test-project/trunk"
+        testit "$h://bzr.$s.$t.org/r/test-project/trunk"
+    done
+  done
+done
+
+exit 0
