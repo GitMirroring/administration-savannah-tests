@@ -1,3 +1,6 @@
+# To run ssh tests invoke as: env SAVANNAH_USER=$USER make check
+# This allows a clean checkout and run to succeed by skipping ssh tests.
+
 TESTS = \
   bzr-bzr bzr-rsync bzr-ssh bzr-web \
   cvs-pserver cvs-rsync cvs-ssh cvs-web \

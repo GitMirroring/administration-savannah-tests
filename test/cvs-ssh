@@ -6,6 +6,11 @@
 # Ensure a standard behavior regardless of caller locale setting.
 export LC_ALL=C
 
+if [ -z "$SAVANNAH_USER" ]; then
+  echo "Skipping: SAVANNAH_USER not set" 1>&2
+  exit 77
+fi
+
 unset tmpdir
 cleanup() {
   test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
@@ -44,30 +49,30 @@ testit() {
 }
 
 list="
-:ext:$USER@cvs.savannah.gnu.org:/cvsroot/test-project
-:ext:$USER@cvs.savannah.gnu.org:/sources/test-project
-:ext:$USER@cvs.savannah.gnu.org:/srv/cvs/sources/test-project
-:ext:$USER@cvs.savannah.gnu.org:/srv/cvs/web/test-project
-:ext:$USER@cvs.savannah.gnu.org:/web/test-project
-:ext:$USER@cvs.savannah.gnu.org:/webcvs/test-project
-:ext:$USER@cvs.savannah.nongnu.org:/cvsroot/test-project
-:ext:$USER@cvs.savannah.nongnu.org:/sources/test-project
-:ext:$USER@cvs.savannah.nongnu.org:/srv/cvs/sources/test-project
-:ext:$USER@cvs.savannah.nongnu.org:/srv/cvs/web/test-project
-:ext:$USER@cvs.savannah.nongnu.org:/web/test-project
-:ext:$USER@cvs.savannah.nongnu.org:/webcvs/test-project
-:ext:$USER@cvs.sv.gnu.org:/cvsroot/test-project
-:ext:$USER@cvs.sv.gnu.org:/sources/test-project
-:ext:$USER@cvs.sv.gnu.org:/srv/cvs/sources/test-project
-:ext:$USER@cvs.sv.gnu.org:/srv/cvs/web/test-project
-:ext:$USER@cvs.sv.gnu.org:/web/test-project
-:ext:$USER@cvs.sv.gnu.org:/webcvs/test-project
-:ext:$USER@cvs.sv.nongnu.org:/cvsroot/test-project
-:ext:$USER@cvs.sv.nongnu.org:/sources/test-project
-:ext:$USER@cvs.sv.nongnu.org:/srv/cvs/sources/test-project
-:ext:$USER@cvs.sv.nongnu.org:/srv/cvs/web/test-project
-:ext:$USER@cvs.sv.nongnu.org:/web/test-project
-:ext:$USER@cvs.sv.nongnu.org:/webcvs/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.gnu.org:/cvsroot/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.gnu.org:/sources/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.gnu.org:/srv/cvs/sources/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.gnu.org:/srv/cvs/web/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.gnu.org:/web/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.gnu.org:/webcvs/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.nongnu.org:/cvsroot/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.nongnu.org:/sources/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.nongnu.org:/srv/cvs/sources/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.nongnu.org:/srv/cvs/web/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.nongnu.org:/web/test-project
+:ext:$SAVANNAH_USER@cvs.savannah.nongnu.org:/webcvs/test-project
+:ext:$SAVANNAH_USER@cvs.sv.gnu.org:/cvsroot/test-project
+:ext:$SAVANNAH_USER@cvs.sv.gnu.org:/sources/test-project
+:ext:$SAVANNAH_USER@cvs.sv.gnu.org:/srv/cvs/sources/test-project
+:ext:$SAVANNAH_USER@cvs.sv.gnu.org:/srv/cvs/web/test-project
+:ext:$SAVANNAH_USER@cvs.sv.gnu.org:/web/test-project
+:ext:$SAVANNAH_USER@cvs.sv.gnu.org:/webcvs/test-project
+:ext:$SAVANNAH_USER@cvs.sv.nongnu.org:/cvsroot/test-project
+:ext:$SAVANNAH_USER@cvs.sv.nongnu.org:/sources/test-project
+:ext:$SAVANNAH_USER@cvs.sv.nongnu.org:/srv/cvs/sources/test-project
+:ext:$SAVANNAH_USER@cvs.sv.nongnu.org:/srv/cvs/web/test-project
+:ext:$SAVANNAH_USER@cvs.sv.nongnu.org:/web/test-project
+:ext:$SAVANNAH_USER@cvs.sv.nongnu.org:/webcvs/test-project
 "
 for url in $list; do
   testit "$url"

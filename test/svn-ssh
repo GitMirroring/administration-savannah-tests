@@ -6,6 +6,11 @@
 # Ensure a standard behavior regardless of caller locale setting.
 export LC_ALL=C
 
+if [ -z "$SAVANNAH_USER" ]; then
+  echo "Skipping: SAVANNAH_USER not set" 1>&2
+  exit 77
+fi
+
 unset tmpdir
 cleanup() {
   test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
@@ -45,10 +50,10 @@ testit() {
 }
 
 list="
-svn+ssh://$USER@svn.savannah.gnu.org/test-project
-svn+ssh://$USER@svn.savannah.nongnu.org/test-project
-svn+ssh://$USER@svn.sv.gnu.org/test-project
-svn+ssh://$USER@svn.sv.nongnu.org/test-project
+svn+ssh://$SAVANNAH_USER@svn.savannah.gnu.org/test-project
+svn+ssh://$SAVANNAH_USER@svn.savannah.nongnu.org/test-project
+svn+ssh://$SAVANNAH_USER@svn.sv.gnu.org/test-project
+svn+ssh://$SAVANNAH_USER@svn.sv.nongnu.org/test-project
 "
 for url in $list; do
   testit "$url"
