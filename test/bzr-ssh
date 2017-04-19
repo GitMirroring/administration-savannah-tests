@@ -11,6 +11,16 @@ if [ -z "$SAVANNAH_USER" ]; then
   exit 77
 fi
 
+if ! (bzr --version) >/dev/null 2>&1; then
+  echo "Error: Missing bzr" 1>&2
+  exit 77
+fi
+
+if ! (ssh -V) >/dev/null 2>&1; then
+  echo "Error: Missing ssh" 1>&2
+  exit 77
+fi
+
 unset tmpdir
 cleanup() {
   test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
@@ -24,16 +34,6 @@ trap "cleanup; trap - TERM; kill -TERM $$" TERM
 tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
-
-if ! (bzr --version) >/dev/null 2>&1; then
-  echo "Error: Missing bzr" 1>&2
-  exit 77
-fi
-
-if ! (ssh -V) >/dev/null 2>&1; then
-  echo "Error: Missing ssh" 1>&2
-  exit 77
-fi
 
 testit() {
   url=$1 ; shift

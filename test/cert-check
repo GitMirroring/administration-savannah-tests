@@ -6,6 +6,11 @@
 # Ensure a standard behavior regardless of caller locale setting.
 export LC_ALL=C
 
+if ! (openssl version) >/dev/null 2>&1; then
+  echo "Error: Missing openssl command" 1>&2
+  exit 77
+fi
+
 unset tmpdir
 cleanup() {
   test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
@@ -19,11 +24,6 @@ trap "cleanup; trap - TERM; kill -TERM $$" TERM
 tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
-
-if ! (openssl version) >/dev/null 2>&1; then
-  echo "Error: Missing openssl command" 1>&2
-  exit 77
-fi
 
 certcheck() {
   site=$1
