@@ -22,7 +22,7 @@ cd "$tmpdir" || exit 1
 
 if ! (svn --version) >/dev/null 2>&1; then
   echo "Error: Missing svn" 1>&2
-  exit 1
+  exit 77
 fi
 
 testit() {

@@ -22,12 +22,12 @@ cd "$tmpdir" || exit 1
 
 if ! (cvs --version) >/dev/null 2>&1; then
   echo "Error: Missing cvs" 1>&2
-  exit 1
+  exit 77
 fi
 
 if ! (ssh -V) >/dev/null 2>&1; then
   echo "Error: Missing ssh" 1>&2
-  exit 1
+  exit 77
 fi
 
 testit() {
