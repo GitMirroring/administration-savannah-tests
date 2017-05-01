@@ -44,10 +44,10 @@ uri=/releases/test-project/README
 # It does not redirect (except sv->savannah, nongnu->gnu).
 # It supports both HTTP and HTTPS.
 hostlist="
-download-mirror.savannah.gnu.org
-download-mirror.savannah.nongnu.org
-download-mirror.sv.gnu.org
-download-mirror.sv.nongnu.org
+download.savannah.gnu.org
+download.savannah.nongnu.org
+download.sv.gnu.org
+download.sv.nongnu.org
 "
 
 for protocol in http https; do
