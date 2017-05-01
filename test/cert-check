@@ -60,10 +60,13 @@ certcheck() {
 }
 
 hostlist="
+arch
+audio-video
 bzr
 cvs
 dl
 download
+download-mirror
 git
 hg
 svn
@@ -84,6 +87,7 @@ for host in $hostlist; do
   done
 done
 
+certcheck audio-video.gnu.org || fail=true
 certcheck mgt0.savannah.gnu.org || fail=true
 
 if $fail; then
