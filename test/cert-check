@@ -27,25 +27,26 @@ cd "$tmpdir" || exit 1
 
 certcheck() {
   site=$1
+  echo checking $1 ...
 
   openssl s_client -servername $site -host $site -port 443 -CApath /etc/ssl/certs -showcerts </dev/null 2>err | sed -n '/^-----BEGIN CERTIFICATE-----/,/^-----END CERTIFICATE-----/p;/^-----END CERTIFICATE-----/q' >out
 
   if [ ! -s out ]; then
     echo "Failed to download certificate." 1>&2
-    exit 1
+    return 1
   fi
 
   openssl x509 -noout -in out -enddate >notAfter
 
   if ! grep -q notAfter notAfter; then
     echo "Failed to extract certificate expiration date." 1>&2
-    exit 1
+    return 1
   fi
 
   sed 's/^notAfter=//' <notAfter >expire
   if [ ! -s expire ]; then
     echo "Failed to extract expire date." 1>&2
-    exit 1
+    return 1
   fi
 
   expire=$(date -d "$(cat expire)" +%s)
@@ -53,7 +54,7 @@ certcheck() {
   timeleft=$(($expire - $now))
   if [ $timeleft -le $((86400 * 20)) ]; then # 20 days
     echo "Days left: $(($timeleft / 86400))"
-    exit 1
+    return 1
   fi
 
 }
@@ -76,13 +77,17 @@ sv.gnu.org
 sv.nongnu.org
 "
 
+fail=false
 for host in $hostlist; do
   for domain in $domainlist; do
-    echo checking $host.$domain ...
-    certcheck $host.$domain
+    certcheck $host.$domain || fail=true
   done
 done
 
-certcheck mgt0.savannah.gnu.org
+certcheck mgt0.savannah.gnu.org || fail=true
+
+if $fail; then
+  exit 1
+fi
 
 exit 0
