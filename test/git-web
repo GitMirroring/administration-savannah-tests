@@ -67,14 +67,6 @@ http://git.sv.gnu.org/.well-known
 http://git.sv.gnu.org/.well-known/
 http://git.sv.nongnu.org/.well-known
 http://git.sv.nongnu.org/.well-known/
-http://git0.savannah.gnu.org/.well-known
-http://git0.savannah.gnu.org/.well-known/
-http://git0.savannah.nongnu.org/.well-known
-http://git0.savannah.nongnu.org/.well-known/
-http://git0.sv.gnu.org/.well-known
-http://git0.sv.gnu.org/.well-known/
-http://git0.sv.nongnu.org/.well-known
-http://git0.sv.nongnu.org/.well-known/
 "
 for url in $list; do
   testit "$url"
