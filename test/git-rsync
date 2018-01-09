@@ -37,9 +37,9 @@ testit() {
   test -s out && exit 1
 }
 
-testit rsync://svn.savannah.gnu.org/git/test-project.git/
-testit rsync://svn.savannah.nongnu.org/git/test-project.git/
-testit rsync://svn.sv.gnu.org/git/test-project.git/
-testit rsync://svn.sv.nongnu.org/git/test-project.git/
+testit rsync://git.savannah.gnu.org/git/test-project.git/
+testit rsync://git.savannah.nongnu.org/git/test-project.git/
+testit rsync://git.sv.gnu.org/git/test-project.git/
+testit rsync://git.sv.nongnu.org/git/test-project.git/
 
 exit 0
