@@ -29,7 +29,7 @@ wget -O/dev/null -S -q http://208.118.235.79 2>out || fail=true
 
 fail=false
 grep -q '302 Found' out || fail=true
-grep -q 'Location: http://savannah.nongnu.org/' out || fail=true
+grep -q 'Location: http://savannah.gnu.org/' out || fail=true
 $fail && exit 1
 
 exit 0
