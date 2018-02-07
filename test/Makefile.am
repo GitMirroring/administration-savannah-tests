@@ -10,6 +10,6 @@ TESTS = \
   download-rsync download-mirror-web download-web \
   audio-video-web audio-video-rsync audio-video-ssh \
   cert-check \
-  mgt-web
+  mgt-web other-web
 
 EXTRA_DIST = $(TESTS)

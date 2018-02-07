@@ -1,0 +1,35 @@
+#!/bin/sh
+
+# Copyright 2018 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+if ! (wget --version) >/dev/null 2>&1; then
+  echo "Error: Missing wget" 1>&2
+  exit 77
+fi
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+wget -O/dev/null -S -q http://208.118.235.79 2>out || fail=true
+
+fail=false
+grep -q '302 Found' out || fail=true
+grep -q 'Location: http://savannah.nongnu.org/' out || fail=true
+$fail && exit 1
+
+exit 0
