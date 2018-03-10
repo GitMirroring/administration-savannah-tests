@@ -9,7 +9,7 @@ TESTS = \
   svn-http svn-https svn-rsync svn-ssh svn-svn svn-web \
   download-rsync download-mirror-web download-web \
   audio-video-web audio-video-rsync audio-video-ssh \
-  cert-check \
+  cert-check planet-news-list \
   mgt-web other-web
 
 EXTRA_DIST = $(TESTS)
