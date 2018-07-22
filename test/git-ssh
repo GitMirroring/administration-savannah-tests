@@ -56,6 +56,7 @@ ssh://$SAVANNAH_USER@git.savannah.gnu.org/srv/git/test-project.git
 ssh://$SAVANNAH_USER@git.savannah.nongnu.org/srv/git/test-project.git
 ssh://$SAVANNAH_USER@git.sv.gnu.org/srv/git/test-project.git
 ssh://$SAVANNAH_USER@git.sv.nongnu.org/srv/git/test-project.git
+ssh://$SAVANNAH_USER@git.gnu.org/srv/git/test-project.git
 "
 for url in $list; do
   testit "$url" "--depth 1"
