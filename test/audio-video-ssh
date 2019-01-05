@@ -32,7 +32,8 @@ cd "$tmpdir" || exit 1
 
 testit() {
   url=$1 ; shift
-  rsync "$url" out
+  echo info: timeout 30 rsync "$url" out
+  timeout 30 rsync "$url" out
   if [ $? -ne 0 ]; then
     echo "Failed: rsync $url"
     exit 1
