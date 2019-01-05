@@ -27,6 +27,7 @@ cd "$tmpdir" || exit 1
 
 testit() {
   url=$1 ; shift
+  echo info: rsync "$url"
   rsync "$url" > out
   if [ $? -ne 0 ]; then
     echo "Failed: rsync $url"
