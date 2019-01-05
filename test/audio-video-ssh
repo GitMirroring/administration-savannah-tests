@@ -45,11 +45,11 @@ testit() {
 uri=/srv/audio-video/index.html
 
 hostlist="
-audio-video.gnu.org
 audio-video.savannah.gnu.org
 audio-video.savannah.nongnu.org
 audio-video.sv.gnu.org
 audio-video.sv.nongnu.org
+audio-video.gnu.org
 "
 
 for host in $hostlist; do
