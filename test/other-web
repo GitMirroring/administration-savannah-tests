@@ -25,7 +25,7 @@ tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
 
-wget -O/dev/null -S -q http://208.118.235.79 2>out || fail=true
+timeout 30 wget -O/dev/null -S -q http://209.51.188.79 2>out || fail=true
 
 fail=false
 grep -q '302 Found' out || fail=true
