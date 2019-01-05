@@ -67,4 +67,16 @@ done
 #   testit "$url"
 # done
 
+# WARNING!  If git shallow clones fail it may mean that write access
+# is failing too.  Meaning no git push, svn commit, or other write
+# access.  The problem can occur because NFS mountd via libnss-mysql
+# failed to connect to the database server for account data.  This
+# must work at the initialization of NFS or it never works later.  The
+# old vcs VM will hang at reboot and requires virsh console admin to
+# force the reboot.  But I was successfully able to run on vcs the
+# restart command "service nfs-kernel-server restart" which reset the
+# id mapping.  Additionally on vcs0 I unmounted the mount point,
+# tricky because it is so busy, and then "mount -a" to mount it
+# cleanly against the newly restarted NFS kernel server.  That worked.
+
 exit 0
