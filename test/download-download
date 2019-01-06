@@ -1,0 +1,61 @@
+#!/bin/sh
+
+# Copyright 2019 Bob Proulx <bob@proulx.com>
+# You may freely use, modify and/or distribute this file.
+
+# Ensure a standard behavior regardless of caller locale setting.
+export LC_ALL=C
+
+if [ -z "$SAVANNAH_USER" ]; then
+  echo "Skipping: SAVANNAH_USER not set" 1>&2
+  exit 77
+fi
+
+if ! (rsync --version) >/dev/null 2>&1; then
+  echo "Error: Missing rsync" 1>&2
+  exit 77
+fi
+
+unset tmpdir
+cleanup() {
+  test -n "$tmpdir" && rm -rf "$tmpdir" && unset tmpdir
+}
+trap "cleanup" EXIT
+trap "cleanup; trap - HUP; kill -HUP $$" HUP
+trap "cleanup; trap - INT; kill -INT $$" INT
+trap "cleanup; trap - QUIT; kill -QUIT $$" QUIT
+trap "cleanup; trap - TERM; kill -TERM $$" TERM
+
+tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
+
+cd "$tmpdir" || exit 1
+
+testit() {
+  url=$1 ; shift
+  echo info: timeout 30 rsync "$url" out
+  timeout 30 rsync "$url" out
+  if [ $? -ne 0 ]; then
+    echo "Failed: rsync $url"
+    exit 1
+  fi
+  test -s out || exit 1
+  rm -f out
+  test -s out && exit 1
+}
+
+uri=/srv/audio-video/index.html
+
+hostlist="
+download.savannah.gnu.org
+download.savannah.nongnu.org
+download.sv.gnu.org
+download.sv.nongnu.org
+"
+
+for host in $hostlist; do
+  testit "$SAVANNAH_USER@$host:$uri"
+done
+
+echo "info: All passed."
+
+exit 0
