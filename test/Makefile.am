@@ -11,6 +11,7 @@ TESTS = \
   download-download download-upload \
   audio-video-web audio-video-rsync audio-video-ssh \
   cert-check planet-news-list \
-  mgt-web other-web
+  mgt-web other-web \
+  tla-web
 
 EXTRA_DIST = $(TESTS)
