@@ -70,32 +70,36 @@ for url in $list; do
   testit "$url"
 done
 
-#testrobots() {
-#  url=$1 ; shift
-#  wget -Oout "$url"
-#  fail=false
-#  if [ $? -ne 0 ]; then
-#    echo "Failed to web GET: $url"
-#    fail=true
-#  fi
-#  test -s out || fail=true
-#  grep ^User-agent: out || fail=true
-#  grep ^Disallow: out || fail=true
-#  rm -f out
-#  test -s out && fail=true
-#  $fail && exit 1
-#}
-#
-#testrobots https://arch.savannah.gnu.org/robots.txt
-#testrobots https://arch.savannah.nongnu.org/robots.txt
-#
-#testrobots https://arch.sv.gnu.org/robots.txt
-#testrobots https://arch.sv.nongnu.org/robots.txt
-#
-#testrobots http://arch.savannah.gnu.org/robots.txt
-#testrobots http://arch.savannah.nongnu.org/robots.txt
-#
-#testrobots http://arch.sv.gnu.org/robots.txt
-#testrobots http://arch.sv.nongnu.org/robots.txt
+testrobots() {
+  url=$1 ; shift
+  wget -Oout "$url"
+  fail=false
+  if [ $? -ne 0 ]; then
+    echo "Failed to web GET: $url"
+    fail=true
+  fi
+  test -s out || fail=true
+  grep ^User-agent: out || fail=true
+  grep ^Disallow: out || fail=true
+  if $fail; then
+    cat out
+    exit 1
+  fi
+  rm -f out
+  test -s out && fail=true
+  $fail && exit 1
+}
+
+testrobots https://arch.savannah.gnu.org/robots.txt
+testrobots https://arch.savannah.nongnu.org/robots.txt
+
+testrobots https://arch.sv.gnu.org/robots.txt
+testrobots https://arch.sv.nongnu.org/robots.txt
+
+testrobots http://arch.savannah.gnu.org/robots.txt
+testrobots http://arch.savannah.nongnu.org/robots.txt
+
+testrobots http://arch.sv.gnu.org/robots.txt
+testrobots http://arch.sv.nongnu.org/robots.txt
 
 exit 0
