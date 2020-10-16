@@ -27,6 +27,7 @@ cd "$tmpdir" || exit 1
 
 testit() {
   url=$1 ; shift
+  args=
   if [ $# -ge 1 ]; then
     args=$1 ; shift
   fi
@@ -42,18 +43,24 @@ testit() {
 }
 
 list="
-//git.savannah.gnu.org/git/test-project.git/
-//git.savannah.gnu.org/r/test-project.git/
-//git.savannah.nongnu.org/git/test-project.git/
-//git.savannah.nongnu.org/r/test-project.git/
+https://git.savannah.gnu.org/git/test-project.git/
+https://git.savannah.nongnu.org/git/test-project.git/
 "
 for url in $list; do
-  testit "https:$url" "--depth 1"
+  testit "$url" "--depth 1"
 done
 # If --depth 1 works then we don't need to test without it.
 # Since it can be a relatively expensive test.
 # for url in $list1; do
 #   testit "$url"
 # done
+
+list="
+https://git.savannah.gnu.org/r/test-project.git/
+https://git.savannah.nongnu.org/r/test-project.git/
+"
+for url in $list; do
+  testit "$url"
+done
 
 exit 0
