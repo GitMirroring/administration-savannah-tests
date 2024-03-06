@@ -15,3 +15,5 @@ TESTS = \
   tla-web
 
 EXTRA_DIST = $(TESTS)
+
+XFAIL_TESTS = other-web

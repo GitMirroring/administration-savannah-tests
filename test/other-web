@@ -25,7 +25,20 @@ tmpdir=$(mktemp -d -t "sv-test.XXXXXXXX") || exit 1
 
 cd "$tmpdir" || exit 1
 
-timeout 30 wget -O/dev/null -S -q http://209.51.188.72 2>out || fail=true
+ipv4=$(host savannah.gnu.org | awk '/has address/{print$NF}')
+ipv6=$(host savannah.gnu.org | awk '/has IPv6 address/{print$NF}')
+
+addr=$ipv4
+if [ -z "$addr" ]; then
+    addr=$ipv6
+fi
+if [ -z "$addr" ]; then
+    echo "Error: failed getting savannah.gnu.org ipv4 or ipv6 address"
+    exit 77
+fi
+
+timeout 30 \
+    wget -O/dev/null -S -q --max-redirect=0 http://$addr 2>out || fail=true
 
 fail=false
 grep -q '302 Found' out || fail=true
