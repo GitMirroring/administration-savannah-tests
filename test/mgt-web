@@ -39,12 +39,8 @@ testit() {
 }
 
 list="
-http://mgt0.savannah.gnu.org/
-http://mgt0.savannah.gnu.org/munin
-http://mgt0.savannah.gnu.org/munin/
-https://mgt0.savannah.gnu.org/
-https://mgt0.savannah.gnu.org/munin
-https://mgt0.savannah.gnu.org/munin/
+http://mgt.savannah.gnu.org/
+https://mgt.savannah.gnu.org/
 "
 for url in $list; do
   testit "$url"
@@ -66,7 +62,7 @@ testrobots() {
   $fail && exit 1
 }
 
-testrobots http://mgt0.savannah.gnu.org/robots.txt
-testrobots https://mgt0.savannah.gnu.org/robots.txt
+testrobots http://mgt.savannah.gnu.org/robots.txt
+testrobots https://mgt.savannah.gnu.org/robots.txt
 
 exit 0
